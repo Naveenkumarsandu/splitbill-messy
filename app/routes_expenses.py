@@ -20,8 +20,8 @@ def _check_expense(payload, members):
     if payer not in members:
         raise ValueError("payer")
     raw_amount = payload.get("amount")
-    amount = to_float(raw_amount)
-    if amount <= 0:
+    amount_value = to_float(raw_amount)
+    if amount_value <= 0:
         raise ValueError("amount")
     description = payload.get("description") or ""
     if not isinstance(description, str):
@@ -38,7 +38,7 @@ def _check_expense(payload, members):
         if person in cleaned:
             raise ValueError("duplicate")
         cleaned.append(person)
-    return payer, f"{amount:.2f}", description.strip(), cleaned
+    return payer, raw_amount, description.strip(), cleaned
 
 
 @router.post("/groups/{group_id}/expenses")
