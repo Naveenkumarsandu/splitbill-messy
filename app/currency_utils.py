@@ -1,6 +1,9 @@
+import re
+
+
 def to_float(value):
-    if isinstance(value, str):
-        value = value.strip().replace("Rs", "").replace("₹", "")
+    if not isinstance(value, str) or re.fullmatch(r"\d+\.\d{2}", value) is None:
+        raise ValueError("amount must be a rupee string with two decimal places")
     return float(value)
 
 
@@ -9,7 +12,6 @@ def round_rupees(value):
 
 
 def as_money(value):
-    # Sometimes a string, sometimes a float. Callers guess.
     if isinstance(value, str):
         return f"{round_rupees(value):.2f}"
-    return round(value, 2)
+    return f"{value:.2f}"

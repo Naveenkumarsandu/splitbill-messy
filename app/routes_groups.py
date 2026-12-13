@@ -23,8 +23,8 @@ def _require_name(payload):
             raise ValueError("participant")
         if person.strip() in cleaned:
             raise ValueError("duplicate")
-        cleaned.append(person.strip())
-    return name.strip(), cleaned
+        cleaned.append(person)
+    return name, cleaned
 
 
 @router.post("/groups")

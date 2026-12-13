@@ -6,9 +6,16 @@ def balances_for(expenses, members):
     for expense in expenses:
         amount = round_rupees(expense["amount"])
         participants = expense["participants"] or list(members)
-        share = round(amount / len(participants), 2)
+        whole_rupees = int(amount)
+        base_share, remainder = divmod(whole_rupees, len(participants))
+        shares = {
+            person: base_share + (index < remainder)
+            for index, person in enumerate(participants)
+        }
+        fractional = round(amount - whole_rupees, 2)
         balances[expense["payer"]] = round(balances[expense["payer"]] + amount, 2)
-        for person in participants:
+        for index, person in enumerate(participants):
+            share = shares[person] + (fractional if index == len(participants) - 1 else 0)
             balances[person] = round(balances[person] - share, 2)
     return balances
 
